@@ -1,0 +1,18 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+object ":Читач" as Reader
+object ":ВебІнтерфейс" as UI
+object ":Книга" as Book
+object ":Бронювання" as Booking
+
+Reader -- UI
+UI -- Book
+UI -- Booking
+
+Reader -> UI : 1: натиснутиЗабронювати(isbn)
+UI -> Book : 2: перевіритиНаявність()
+UI -> Booking : 3: [примірник доступний] створити(читач, книга)
+UI -> Reader : 4: підтвердженняБронювання()
+@enduml

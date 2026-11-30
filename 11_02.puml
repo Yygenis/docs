@@ -1,0 +1,33 @@
+@startuml
+autonumber
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+actor "Бібліотекар" as Librarian
+participant "Інтерфейс бібліотекаря" as UI
+participant "Читач" as Reader
+participant "Примірник" as Copy
+participant "Видача" as Loan
+
+Librarian -> UI : відкритиФормуляр(номерКвитка)
+activate UI
+UI -> Reader : перевіритиБорги()
+activate Reader
+Reader --> UI : боргиВідсутні
+deactivate Reader
+
+loop [для кожного примірника у списку]
+  Librarian -> UI : скануватиПримірник(інвентарнийНомер)
+  UI -> Loan : оформити(читач, примірник, бібліотекар)
+  activate Loan
+  Loan -> Copy : оновитиСтатус("Видано")
+  activate Copy
+  Copy --> Loan : підтвердження
+  deactivate Copy
+  Loan --> UI : записВидачі
+  deactivate Loan
+end
+
+UI --> Librarian : видачуЗавершено()
+deactivate UI
+@enduml

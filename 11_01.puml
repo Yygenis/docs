@@ -1,0 +1,28 @@
+@startuml
+autonumber
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+actor "Читач" as Reader
+participant "Веб-інтерфейс" as UI
+participant "Книга" as Book
+participant "Бронювання" as Booking
+
+Reader -> UI : натиснутиЗабронювати(isbn)
+activate UI
+UI -> Book : перевіритиНаявність()
+activate Book
+Book --> UI : статусДоступності
+deactivate Book
+
+alt [примірник доступний]
+  UI -> Booking : створити(читач, книга)
+  activate Booking
+  Booking --> UI : номерБронювання
+  deactivate Booking
+  UI --> Reader : підтвердженняБронювання(номерБронювання)
+else [вільних примірників немає]
+  UI --> Reader : повідомленняПроВідсутність()
+end
+deactivate UI
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+autonumber
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+actor "Бібліотекар" as Librarian
+participant "Інтерфейс бібліотекаря" as UI
+participant "Видача" as Loan
+participant "Примірник" as Copy
+participant "Сервіс сповіщень" as Notify
+
+Librarian -> UI : зареєструватиПовернення(інвентарнийНомер)
+activate UI
+UI -> Loan : повернути(поточнаДата)
+activate Loan
+Loan -> Copy : оновитиСтатус("Доступна")
+activate Copy
+Copy --> Loan : статусОновлено
+deactivate Copy
+
+opt [поточнаДата > плановаДатаПовернення]
+  Loan -> Loan : обчислитиШтраф()
+  Loan -> Notify : сформуватиПовідомлення()
+  activate Notify
+  Notify --> Loan : сповіщенняНадіслано
+  deactivate Notify
+end
+
+Loan --> UI : результатПовернення
+deactivate Loan
+UI --> Librarian : відобразитиПідсумок(результатПовернення)
+deactivate UI
+@enduml

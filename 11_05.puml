@@ -1,0 +1,30 @@
+@startuml
+autonumber
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+actor "Читач" as Reader
+participant "Веб-інтерфейс" as UI
+participant "Бронювання" as Booking
+participant "База даних" as DB
+participant "Журнал подій" as Logger
+
+Reader -> UI : натиснутиЗабронювати(isbn)
+activate UI
+UI -> Booking : створити(читач, книга)
+activate Booking
+Booking -> DB : зберегтиЗапис(даніБронювання)
+activate DB
+DB --> Booking : винятокПомилкаЗєднання(DBConnectionException)
+deactivate DB
+
+Booking -> Logger : записатиПомилку("Помилка БД при бронюванні", час, кодПомилки)
+activate Logger
+Logger --> Booking : записЗбережено
+deactivate Logger
+
+Booking --> UI : помилкаСервісу(503)
+deactivate Booking
+UI --> Reader : показатиПовідомлення("Сервіс тимчасово недоступний. Спробуйте пізніше")
+deactivate UI
+@enduml
