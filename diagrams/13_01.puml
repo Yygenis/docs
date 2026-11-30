@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+package "Шар представлення" {
+  [REST Контролери]
+}
+
+package "Шар бізнес-логіки" {
+  [Сервіс користувачів\n<<Factory Method>>] as UserSrv
+  [Сервіс видач\n<<Strategy>>] as LoanSrv
+  [Сервіс каталогу] as CatSrv
+}
+
+package "Шар доступу до даних та інтеграцій" {
+  [Репозиторій БД] as Repo
+  [Адаптер сповіщень\n<<Adapter>>] as NotifyAdapter
+}
+
+[REST Контролери] --> UserSrv
+[REST Контролери] --> LoanSrv
+[REST Контролери] --> CatSrv
+
+UserSrv --> Repo
+LoanSrv --> Repo
+CatSrv --> Repo
+LoanSrv --> NotifyAdapter
+@enduml

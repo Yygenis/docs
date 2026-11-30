@@ -1,0 +1,21 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+actor "Читач" as Reader
+actor "Бібліотекар" as Librarian
+
+rectangle "Система «Бібліотека коледжу»" {
+  component "Веб-сервер та SPA\n[Nginx, HTML/JS]" as WebApp
+  component "Серверний застосунок\n[Python, FastAPI]\nМодулі: Каталог, Видача, Бронювання" as Backend
+  database "Реляційна БД\n[PostgreSQL 16]" as DB
+}
+
+cloud "Зовнішній SMTP-сервіс" as Mail
+
+Reader --> WebApp : HTTPS
+Librarian --> WebApp : HTTPS
+WebApp --> Backend : REST API (JSON)
+Backend --> DB : SQL / TCP
+Backend --> Mail : SMTP
+@enduml

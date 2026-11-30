@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+
+interface ПідписникОчікування {
+  + оновити(назваКниги : String) : void
+}
+
+class Читач {
+  - email : String
+  + оновити(назваКниги : String) : void
+}
+
+class Примірник {
+  - статус : String
+  - підписники : List
+  + підписати(підписник : ПідписникОчікування) : void
+  + відписати(підписник : ПідписникОчікування) : void
+  + сповіститиПідписників() : void
+}
+
+Читач ..|> ПідписникОчікування
+Примірник o-- ПідписникОчікування
+@enduml

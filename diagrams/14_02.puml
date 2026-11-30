@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+
+interface СервісСповіщень {
+  + надіслатиНагадування(отримувач : String, текст : String) : boolean
+}
+
+class ЗовнішнійSMTPКлієнт {
+  + sendMail(address : String, subject : String, body : String) : int
+}
+
+class АдаптерEmailСповіщень {
+  - smtpКлієнт : ЗовнішнійSMTPКлієнт
+  + надіслатиНагадування(отримувач : String, текст : String) : boolean
+}
+
+class МенеджерПовернень {
+  - сповіщення : СервісСповіщень
+  + повідомитиПроБорг(читач : Читач) : void
+}
+
+АдаптерEmailСповіщень ..|> СервісСповіщень
+АдаптерEmailСповіщень --> ЗовнішнійSMTPКлієнт
+МенеджерПовернень --> СервісСповіщень
+@enduml
