@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+rectangle "Головна сторінка (Каталог)" as Home
+rectangle "Сторінка пошуку та фільтрів" as Search
+rectangle "Картка книги" as Details
+rectangle "Форма входу / реєстрації" as Auth
+rectangle "Особистий кабінет" as Profile
+rectangle "Мої видані книги" as MyLoans
+rectangle "Мої бронювання" as MyBookings
+rectangle "Панель бібліотекаря" as Admin
+rectangle "Оформлення видачі / повернення" as AdminLoan
+rectangle "Управління каталогом" as AdminCatalog
+
+Home --> Search
+Home --> Auth
+Home --> Profile
+Home --> Admin
+
+Search --> Details
+Details --> Auth
+Profile --> MyLoans
+Profile --> MyBookings
+Admin --> AdminLoan
+Admin --> AdminCatalog
+@enduml
