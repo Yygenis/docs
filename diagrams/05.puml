@@ -1,0 +1,33 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+
+skinparam state {
+  BackgroundColor #F5F5F5
+  BorderColor #333333
+  ArrowColor #333333
+}
+
+skinparam activity {
+  BackgroundColor #F5F5F5
+  BorderColor #333333
+  ArrowColor #333333
+  DiamondBackgroundColor #EAEAEA
+  DiamondBorderColor #333333
+}
+
+title Шаблон діаграми проєкту
+header Автор: Студент групи Ханейчук Дем’ян| Версія: 1.0 | Дата: 30.11.2026
+
+legend right
+  |= Позначення |= Опис |
+  | Прямокутник | Стан або дія системи |
+  | Ромб | Умова розгалуження |
+  | Стрілка | Напрямок переходу |
+  | Коло | Початковий або кінцевий вузол |
+endlegend
+
+note "Базовий шаблон оформлення діаграм" as N1
+@enduml

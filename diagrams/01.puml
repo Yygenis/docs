@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+skinparam shadowing false
+
+actor "Покупець" as Customer
+actor "Адміністратор" as Admin
+
+rectangle "Система Інтернет-магазин" {
+  usecase "Пошук товарів" as UC1
+  usecase "Оформлення замовлення" as UC2
+  usecase "Управління каталогом" as UC3
+}
+
+Customer --> UC1
+Customer --> UC2
+Admin --> UC3
+@enduml

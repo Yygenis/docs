@@ -1,0 +1,31 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class Customer {
+  - id: int
+  - fullName: String
+  - email: String
+  + register(): void
+  + createOrder(): Order
+}
+
+class Order {
+  - orderId: int
+  - createdAt: Date
+  - status: String
+  + calculateTotal(): float
+  + updateStatus(status: String): void
+}
+
+class Product {
+  - productId: int
+  - title: String
+  - price: float
+  + getPrice(): float
+  + checkStock(): boolean
+}
+
+Customer "1" -- "0..*" Order : оформлює
+Order "1..*" o-- "1..*" Product : містить
+@enduml

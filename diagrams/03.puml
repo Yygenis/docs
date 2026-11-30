@@ -1,0 +1,13 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Покупець" as User
+participant "Веб-інтерфейс" as UI
+participant "Сервіс замовлень" as OrderService
+
+User -> UI : Натискає Оформити замовлення
+UI -> OrderService : createOrder(cartData)
+OrderService --> UI : orderCreated(orderId)
+UI --> User : Відображає підтвердження
+@enduml
